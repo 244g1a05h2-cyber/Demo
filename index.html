@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Recommendation System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='script.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>🌱 Smart Crop Advisor</h1>
+        <p>Discover a suitable crop using soil and weather data.</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Enter Soil and Weather Details</h2>
+
+        <form method="POST" action="/" id="cropForm">
+
+            <div class="form-grid">
+
+                {% set fields = [
+                    ("N", "Nitrogen (N)"),
+                    ("P", "Phosphorus (P)"),
+                    ("K", "Potassium (K)"),
+                    ("temperature", "Temperature (°C)"),
+                    ("humidity", "Humidity (%)"),
+                    ("ph", "Soil pH"),
+                    ("rainfall", "Rainfall (mm)")
+                ] %}
+
+                {% for name, label in fields %}
+                <div class="field">
+                    <label for="{{ name }}">{{ label }}</label>
+
+                    <input
+                        type="number"
+                        id="{{ name }}"
+                        name="{{ name }}"
+                        step="any"
+                        value="{{ values.get(name, '') }}"
+                        placeholder="Enter {{ label }}"
+                        required
+                    >
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <button type="submit" id="predictBtn">
+                Recommend Crop
+            </button>
+
+        </form>
+
+        {% if prediction is not none %}
+        <div class="result">
+            <h2>Recommended Crop</h2>
+            <p>🌾 {{ prediction }}</p>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
