@@ -1,12 +1,19 @@
 
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Market Price Prediction</title>
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='market.js') }}"
+            defer></script>
 </head>
 
 <body>
@@ -16,7 +23,7 @@
         <h1>Market Price Prediction</h1>
         <p>Enter your farming details to estimate market price and income.</p>
 
-        <form action="/market-price" method="POST">
+        <form action="/market-price" method="POST" id="marketForm">
 
             <label>Crop Name</label>
             <input type="text" name="crop" required>
@@ -44,7 +51,9 @@
             <input type="number" name="yield_per_acre"
                    step="0.01" min="0.01" required>
 
-            <button type="submit">Predict Market Price & Income</button>
+            <button type="submit" id="marketPredictBtn">
+                Predict Market Price & Income
+            </button>
 
         </form>
 
@@ -76,6 +85,11 @@
         {% endif %}
 
         <a href="/">Back to Crop Recommendation</a>
+
+    </div>
+
+</body>
+</html>
 
     </div>
 
