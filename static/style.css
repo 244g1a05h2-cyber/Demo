@@ -113,3 +113,24 @@ button:hover {
         grid-template-columns: 1fr;
     }
 }
+.market-link {
+    margin: 25px auto;
+    text-align: center;
+}
+
+.market-link a {
+    display: inline-block;
+    background: linear-gradient(120deg, #267a38, #43a047);
+    color: white;
+    padding: 14px 24px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.market-link a:hover {
+    background: #185c28;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
