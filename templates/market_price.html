@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Price Prediction</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Market Price Prediction</h1>
+        <p>Enter your farming details to estimate market price and income.</p>
+
+        <form action="/market-price" method="POST">
+
+            <label>Crop Name</label>
+            <input type="text" name="crop" required>
+
+            <label>State</label>
+            <input type="text" name="state" required>
+
+            <label>District</label>
+            <input type="text" name="district" required>
+
+            <label>Mandi</label>
+            <input type="text" name="mandi" required>
+
+            <label>Variety</label>
+            <input type="text" name="variety" required>
+
+            <label>Prediction Date</label>
+            <input type="date" name="date" required>
+
+            <label>Land Size (Acres)</label>
+            <input type="number" name="land_size"
+                   step="0.01" min="0.01" required>
+
+            <label>Estimated Yield per Acre (Quintals)</label>
+            <input type="number" name="yield_per_acre"
+                   step="0.01" min="0.01" required>
+
+            <button type="submit">Predict Market Price & Income</button>
+
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if result %}
+            <div class="result">
+
+                <h2>Prediction Results</h2>
+
+                <p>Crop: {{ result.crop }}</p>
+
+                <p>Predicted Market Price:
+                   ₹{{ result.predicted_price }} per quintal</p>
+
+                <p>Land Size:
+                   {{ result.land_size }} acres</p>
+
+                <p>Estimated Production:
+                   {{ result.total_production }} quintals</p>
+
+                <h3>Estimated Gross Income:
+                    ₹{{ result.total_income }}
+                </h3>
+
+            </div>
+        {% endif %}
+
+        <a href="/">Back to Crop Recommendation</a>
+
+    </div>
+
+</body>
+</html>
